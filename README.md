@@ -61,34 +61,40 @@ The **quick-race** example omits many parameters. This means you only *override 
 
 To avoid having to create separate templates for each championship or series of races, you can use *placeholders*. Take a look at the **placeholders** example for more information.
 
-You can save your own templates in any folder within your app. Just enter the new path relative to the launcher in <code>config.ini</code>.
+You can save your own templates in any folder within your app. Just enter the new path in <code>config.ini</code>. The path can be relative to the launcher or absolute. 
 
 Here's how to pass your template to the launcher and start the race from your app:
 
 ```cs
-Path\To\Ams2Broker\Launcher.exe -t "quick-race-example.json"
-```
-
-Here’s what it looks like with placeholders:
-
-```cs
-Path\To\Ams2Broker\Launcher.exe
-  -t "placeholders-example.json"
-  -p "#CAR#=-950775810|#LIVERY#=70|#TRACK#=1910889511|#LAPS#=33"
+Path\To\Broker\Launcher.exe -t "C:\Path\To\Template\your_template.json"
 ```
 
 Assign individual values to the placeholders for each race. Be sure to separate the individual placeholder/value pairs with the pipe symbol “|” without any spaces or line breaks in between:
 
 ```
-#PH1#=12345|#PH2#=66|#PH3#=54321|#PH4#=33|...
+Path\To\Broker\Launcher.exe -t "C:\Path\To\Template\your_template.json" -p "#PH1#=12345|#PH2#=66|#PH3#=54321"
 ```
 
 The launcher accepts the following flags:
 
 ```
---template / -t
---placeholders / -p
+-t, --template <file>        Template file (absolute, or relative to the templates folder)
+-p, --placeholders <values>  Placeholder values
+-a, --autostart <0|1>        Start the session automatically after patching (overrides config.ini)
+-v, --visibility <0|1|2>     0 = invisible, 1 = visible, 2 = visible on errors and after patching (overrides config.ini)
 ```
+
+Here’s a complete example with all flags and placeholders:
+
+```cs
+Path\To\Ams2Broker\Launcher.exe
+  -t "placeholders-example.json"
+  -p "#CAR#=-950775810|#LIVERY#=70|#TRACK#=1910889511|#LAPS#=33"
+  -v 2
+  -a 0
+```
+
+in the above example the Launcher loads "placeholders-example.json" from the folder specified in config.ini, replaces 4 placeholders with their individual values, becomes visible after patching or on error and does not automatically start the session.
 
 #### Important Note:
 Incorrect or missing values in the templates can lead to unpredictable behavior in the game.

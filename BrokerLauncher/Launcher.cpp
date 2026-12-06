@@ -78,6 +78,14 @@ static std::string ToAnsi(const std::wstring& w) {
     return s;
 }
 
+static std::wstring ToWide(const std::string& s) {
+    if (s.empty()) return L"";
+    int n = MultiByteToWideChar(CP_ACP, 0, s.c_str(), (int)s.size(), NULL, 0);
+    std::wstring w(n, L'\0');
+    MultiByteToWideChar(CP_ACP, 0, s.c_str(), (int)s.size(), &w[0], n);
+    return w;
+}
+
 static void RequestRefresh() {
     if (g_hwndMain) PostMessageA(g_hwndMain, WM_APP_REFRESH, 0, 0);
 }
@@ -811,9 +819,9 @@ static void BrokerWorker(int argc, char** argv) {
     Log("PLEASE READ:");
     Log("Wait for the broker to patch the settings. The CHANGES ARE NOT");
     Log("VISIBLE at first! You'll see them when the session starts. If");
-    Log("the patching is confirmed outside 'Single Race', or when you've");
-    Log("left the 'Single Race', (re-)enter it and press [" + std::string(GetKeyName(g_HotkeyApply)) + "] on the");
-    Log("keyboard to apply the patch again.");
+    Log("the patching is confirmed and you are NOT in 'Single Race',");
+    Log("manually enter 'Single Race' and press [" + std::string(GetKeyName(g_HotkeyApply)) + "] on the keyboard");
+    Log("to apply the patch.");
     Log("--------------------------------------------------------------");
     Log("");
     Log("[Keyboard Controls]");
@@ -842,11 +850,9 @@ static void BrokerWorker(int argc, char** argv) {
     GetModuleFileNameW(NULL, exePathW, MAX_PATH);
     fs::path launcherDir = fs::path(exePathW).parent_path();
     fs::path templatesPath(g_TemplatesPath);
-    if (templatesPath.has_root_name() || templatesPath.has_root_directory()) {
-        ExitLater("Error: templates_path in config.ini must be relative to the launcher.", 4000);
-        return;
-    }
-    fs::path templatesDir = (launcherDir / templatesPath).lexically_normal();
+    fs::path templatesDir = templatesPath.is_absolute()
+        ? templatesPath.lexically_normal()
+        : (launcherDir / templatesPath).lexically_normal();
     //Log("Templates: " + ToAnsi(templatesDir.wstring()));
     std::wstring relativeConfigPath = L"quick-race-example.json";
 
@@ -854,7 +860,7 @@ static void BrokerWorker(int argc, char** argv) {
         std::string arg = argv[i];
         if ((arg == "--template" || arg == "-t") && i + 1 < argc) {
             std::string pathStr = argv[i + 1];
-            relativeConfigPath = std::wstring(pathStr.begin(), pathStr.end());
+            relativeConfigPath = ToWide(pathStr);
             i++;
         }
         else if ((arg == "--placeholders" || arg == "-p") && i + 1 < argc) {
@@ -886,7 +892,6 @@ static void BrokerWorker(int argc, char** argv) {
     }
 
     if (GetProcessIdByName(L"AMS2AVX.exe") != 0 || GetProcessIdByName(L"AMS2.exe") != 0) {
-        g_Visibility = 2;
         ExitLater("Game already running. Please close it and re-run the launcher.", 6000);
         return;
     }
@@ -1146,6 +1151,44 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
     return DefWindowProcA(hwnd, msg, wParam, lParam);
 }
 
+static bool ParseOnOff(std::string v, int& out) {
+    for (auto& c : v) if (c >= 'A' && c <= 'Z') c = (char)(c + 32);
+    if (v == "1" || v == "on" || v == "true" || v == "yes") { out = 1; return true; }
+    if (v == "0" || v == "off" || v == "false" || v == "no") { out = 0; return true; }
+    return false;
+}
+
+static bool ParseVisibility(const std::string& v, int& out) {
+    if (v == "0" || v == "1" || v == "2") { out = v[0] - '0'; return true; }
+    return false;
+}
+
+static void ApplyCommandLineOverrides(int argc, char** argv) {
+    for (int i = 1; i < argc; i++) {
+        std::string arg = argv[i];
+        bool isAutostart = (arg == "-a" || arg == "--autostart");
+        bool isVisibility = (arg == "-v" || arg == "--visibility");
+        if (!isAutostart && !isVisibility) continue;
+
+        if (i + 1 >= argc) {
+            Log("Missing value for " + arg + ". Ignored.");
+            continue;
+        }
+
+        std::string val = argv[++i];
+        int parsed = 0;
+
+        if (isAutostart) {
+            if (ParseOnOff(val, parsed)) g_autoStart = (parsed != 0);
+            else Log("Invalid value for " + arg + ": " + val + ". Ignored.");
+        }
+        else {
+            if (ParseVisibility(val, parsed)) g_Visibility = parsed;
+            else Log("Invalid value for " + arg + ": " + val + ". Ignored.");
+        }
+    }
+}
+
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
     HANDLE hSingleInstance = CreateMutexW(NULL, TRUE, L"Local\\AMS2Broker_SingleInstance");
     if (hSingleInstance && GetLastError() == ERROR_ALREADY_EXISTS) {
@@ -1187,6 +1230,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
     if (!g_hwndMain) return 1;
 
     LoadConfiguration();
+    ApplyCommandLineOverrides(__argc, __argv);
     g_Hidden = g_Visibility != 1;
 
     if (!g_Hidden) {
