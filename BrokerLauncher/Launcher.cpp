@@ -58,6 +58,7 @@ static const COLORREF kColRed = RGB(230, 60, 60);
 
 static std::atomic<COLORREF> g_StatusColor(kColText);
 static std::atomic<bool> g_Hidden(false);
+static bool g_Multiclasses = false;
 static void BringLauncherToFront(bool activate = true);
 
 static const char* kBanner =
@@ -814,7 +815,8 @@ static HANDLE OpenVerifiedDll(const std::wstring& path, std::string& err) {
     return INVALID_HANDLE_VALUE;
 }
 
-static void BrokerWorker(int argc, char** argv) {
+static void HowToMessage()
+{
     Log("--------------------------------------------------------------");
     Log("PLEASE READ:");
     Log("Wait for the broker to patch the settings. The CHANGES ARE NOT");
@@ -829,23 +831,27 @@ static void BrokerWorker(int argc, char** argv) {
     Log("  [" + std::string(GetKeyName(g_HotkeyLauncher)) + "] -> Bring Launcher up front");
     Log("  [" + std::string(GetKeyName(g_HotkeyQuit)) + "] -> Quit Game & Launcher");
     Log("");
+}
 
-    g_AuthToken = GenerateRandomToken();
-    if (g_AuthToken.empty()) {
-        ExitLater("Fatal: Could not generate secure auth token. Abort.", 4000);
-        return;
-    }
-    if (!WriteTokenToSharedMemory(g_AuthToken)) {
-        ExitLater("Warning: Shared memory for auth token failed.", 4000);
-        return;
-    }
+static void MulticlassesMessage()
+{
+    Log("--------------------------------------------------------------");
+    Log("SETTING UP MULTI-CLASSES:");
+    Log("Open 'Opponents'. Make sure the Field Type shows 'Multi-Class'");
+    Log("and the Number Type shows 'Manual Grid'. Edit the classes and");
+    Log("the grid. Click 'Save'. Then start the session.");
+    Log("Don't let it bother you that a different vehicle and track are");
+    Log("shown. You see the correct ones as soon as the session loads.");
+    Log("--------------------------------------------------------------"); 
+    Log("");
+    Log("[Keyboard Controls]");
+    Log("  [" + std::string(GetKeyName(g_HotkeyApply)) + "] -> Apply Patch");
+    Log("  [" + std::string(GetKeyName(g_HotkeyLauncher)) + "] -> Bring Launcher up front");
+    Log("  [" + std::string(GetKeyName(g_HotkeyQuit)) + "] -> Quit Game & Launcher");
+    Log("");
+}
 
-    std::thread listener(HotkeyListener);
-    listener.detach();
-
-    std::thread mouseGuard(MouseGuard);
-    mouseGuard.detach();
-
+static void BrokerWorker(int argc, char** argv) {
     wchar_t exePathW[MAX_PATH];
     GetModuleFileNameW(NULL, exePathW, MAX_PATH);
     fs::path launcherDir = fs::path(exePathW).parent_path();
@@ -868,6 +874,25 @@ static void BrokerWorker(int argc, char** argv) {
             i++;
         }
     }
+
+    if (g_Multiclasses) MulticlassesMessage();
+    else HowToMessage();
+
+    g_AuthToken = GenerateRandomToken();
+    if (g_AuthToken.empty()) {
+        ExitLater("Fatal: Could not generate secure auth token. Abort.", 4000);
+        return;
+    }
+    if (!WriteTokenToSharedMemory(g_AuthToken)) {
+        ExitLater("Warning: Shared memory for auth token failed.", 4000);
+        return;
+    }
+
+    std::thread listener(HotkeyListener);
+    listener.detach();
+
+    std::thread mouseGuard(MouseGuard);
+    mouseGuard.detach();
 
     g_ConfigPath = (templatesDir / relativeConfigPath).wstring();
 
@@ -1166,6 +1191,17 @@ static bool ParseVisibility(const std::string& v, int& out) {
 static void ApplyCommandLineOverrides(int argc, char** argv) {
     for (int i = 1; i < argc; i++) {
         std::string arg = argv[i];
+        if (arg == "-m" || arg == "--multiclasses") {
+            g_Multiclasses = true;
+            if (i + 1 < argc) {
+                int parsed = 0;
+                if (ParseOnOff(argv[i + 1], parsed)) {
+                    g_Multiclasses = (parsed != 0);
+                    i++;
+                }
+            }
+            continue;
+        }
         bool isAutostart = (arg == "-a" || arg == "--autostart");
         bool isVisibility = (arg == "-v" || arg == "--visibility");
         if (!isAutostart && !isVisibility) continue;
@@ -1231,6 +1267,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
 
     LoadConfiguration();
     ApplyCommandLineOverrides(__argc, __argv);
+    if (g_Multiclasses) {
+        g_autoStart = false;
+        if (g_Visibility == 0) g_Visibility = 2;
+    }
     g_Hidden = g_Visibility != 1;
 
     if (!g_Hidden) {
