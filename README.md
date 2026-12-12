@@ -82,7 +82,7 @@ The launcher accepts the following flags:
 -p, --placeholders <values>  Placeholder values
 -a, --autostart <0|1>        Start the session automatically after patching (overrides config.ini)
 -v, --visibility <0|1|2>     0 = invisible, 1 = visible, 2 = visible on errors and after patching (overrides config.ini)
--m, --multiclasses    		 Shows a description of how to manually set up multi-classes (disables autostart)
+-m, --multiclasses           Shows a description of how to manually set up multi-classes (disables autostart).  
 ```
 
 Here’s a complete example with all flags and placeholders:
