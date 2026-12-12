@@ -1,7 +1,7 @@
 # AMS2Broker
 
 ## What is it?
-The AMS2Broker is a tool that enables the automatic configuration of a 'single race' (custom event) in AUTOMOBILISTA2 (AMS2) from any application.
+The AMS2Broker is a tool that enables the automatic configuration and the start of a 'single race' (custom event) in AUTOMOBILISTA2 (AMS2) from any application.
 
 ## Who needs it and why?
 It is intended for modders and application developers who want to create their own championships, special scenarios, and/or complex careers based on AUTOMOBILISTA2.
@@ -100,7 +100,7 @@ in the above example the Launcher loads "placeholders-example.json" from the fol
 #### Important Note:
 Incorrect or missing values in the templates can lead to unpredictable behavior in the game.
 
-### Examples
+### Implementation
 Here are examples of how to implement the AMS2Broker in different languages. They are not tested, but it should work something like this:
 
 #### JavaScript (Electron/NodeJS):
