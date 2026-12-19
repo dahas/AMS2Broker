@@ -7,7 +7,7 @@
 	"Track": 1910889511, // Track ID (Cadwell Park) -> Find it in ams2_tracks.json
 
 	"Practice": {
-		"Enabled": 0, // 0=No, 1=Yes
+		"Enabled": 1, // 0=No, 1=Yes
 		"Minutes": 60, // 5-1440, 5
 		"StartTime": 10, // 0-23
 		"TimeProgression": 2, // 0=Off, 1=Realtime, 2=2X, 3=5X, 4=10X, 5=15X, 6=20X, 7=25X, 8=30X, 9=40X, 10=50X, 11=60X
@@ -59,6 +59,7 @@
 		"AllowRefueling": 1, // 0=No, 1=Yes
 		"MandatoryPitStop": 1, // 0=No, 1=Yes
 		"MandatoryTyres": 2, // 0-4 (Requires MandatoryPitStop=1)
+		"MandatoryCompound": 0, // 0=No, 1=Yes (Requires MandatoryPitStop=1)
 		"ScheduledFCY": 0, // 0=Off, 1=After 25% race length, 2=After 50%, 3=After 75%, 4=Randomly
 		"Livetrack": 5 // 0=Default, 1=Wet, 2=Damp, 3=Green, 4=LightRubber, 5=MediumRubber, 6=HeavyRubber
 	},
@@ -71,7 +72,8 @@
 		"AiRainAbility": 100, // 50-120
 		"AiTraction": 100, // 50-150
 		"AiBreaking": 100, // 50-150
-		"AiAggressiveness": 60, // 40=Low, 60=Medium, 80=High, 100=Max
+		"AiVsAi": 2, // 0=Low, 1=Medium, 2=High, 3=Max
+		"AiVsPlayer": 1, // 0=Low, 1=Medium, 2=High, 3=Max
 		"AiErrorMultiplier": 6, // 0=Off, 1=0.5X, 2=1X (Standard), 3=2X, 4=3X, 5=4X, 6=5X
 		"PlayerGridPosition": 5, // 1=First, 2=Midfield, 3=Last, 4=Random, 5=Custom (Requires Qualifying -> Enabled=0)
 		"CustomGridPosition": 3 // 1-X (Requires PlayerGridPosition=5. X = opponents + 1)

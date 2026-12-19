@@ -21,7 +21,7 @@
 namespace fs = std::filesystem;
 
 static const char* const kAllowedDllSha256[] = {
-    "9afb28d3dc0e75d50e791c5e0df55a065bd3dd6e9bdc9c1c2e2e6b61c5e6d378"
+    "761a15d24dea215b0893428f05b2496c066dbecdf8fe2e83b6f19e610bd2681f"
 };
 
 std::atomic<bool> g_Running(true);

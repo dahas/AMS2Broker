@@ -21,12 +21,11 @@ const int SERVER_PORT = GetServerPort();
 const bool USE_CAR_HOOK = false;
 const uintptr_t CAR_HOOK_RVA = 0x3FD3D1;
 
-const uintptr_t CLASS_ROOT_ADDR = 0x1818C05C0;
+const uintptr_t CLASS_ROOT_ADDR = 0x1818C05C0; // IGNORED FOR NOW! And wrong since 1.7.
 const uintptr_t CLASS_OFF1 = 0x130;
 const uintptr_t CLASS_OFF2 = 0xA8;
 const int CLASS_STRIDE = 0x930;
 const int CLASS_FLAG_OFFSET = 0x52C;
-const int MAX_CLASSES = 89;
 
 const size_t MAX_REQUEST_SIZE = 64 * 1024;
 
@@ -38,83 +37,90 @@ struct IntSetting {
     uintptr_t absoluteAddress;
 };
 
-const uintptr_t VEH_CAR_ADDRESS = 0x1818C41F4;
-const uintptr_t VEH_LIVERY_ADDRESS = 0x1818C4764;
+// Vehicle
+const uintptr_t VEH_CAR_ADDRESS = 0x181923EC4;
+const uintptr_t VEH_LIVERY_ADDRESS = 0x181924434;
 
-const uintptr_t TRACK_ADDRESS = 0x1818C1674;
+// Track
+const uintptr_t TRACK_ADDRESS = 0x181920FA4;
 
-const uintptr_t P_ENABLED_ADDRESS = 0x1817BD934;
-const uintptr_t P_MINUTES_ADDRESS = 0x1817BE414;
-const uintptr_t P_STARTTIME_ADDRESS = 0x1817C2AC4;
-const uintptr_t P_TIME_PROG_ADDRESS = 0x1817C0A24;
-const uintptr_t P_WEATHER_SLOTS_ADDRESS = 0x1817C0DC4;
-const uintptr_t P_WEATHER_SLOT1_ADDRESS = 0x1817C0F94;
-const uintptr_t P_WEATHER_SLOT2_ADDRESS = 0x1817C1504;
-const uintptr_t P_WEATHER_SLOT3_ADDRESS = 0x1817C1A74;
-const uintptr_t P_WEATHER_SLOT4_ADDRESS = 0x1817C1FE4;
-const uintptr_t P_WEATHER_PROG_ADDRESS = 0x1817C0BF4;
-const uintptr_t P_LIVETRACK_ADDRESS = 0x1817C35A4;
+// Practice
+const uintptr_t P_ENABLED_ADDRESS = 0x1818183C4;
+const uintptr_t P_MINUTES_ADDRESS = 0x181818EA4;
+const uintptr_t P_STARTTIME_ADDRESS = 0x18181D724;
+const uintptr_t P_TIME_PROG_ADDRESS = 0x18181B684;
+const uintptr_t P_WEATHER_SLOTS_ADDRESS = 0x18181BA24;
+const uintptr_t P_WEATHER_SLOT1_ADDRESS = 0x18181BBF4;
+const uintptr_t P_WEATHER_SLOT2_ADDRESS = 0x18181C164;
+const uintptr_t P_WEATHER_SLOT3_ADDRESS = 0x18181C6D4;
+const uintptr_t P_WEATHER_SLOT4_ADDRESS = 0x18181CC44;
+const uintptr_t P_WEATHER_PROG_ADDRESS = 0x18181B854;
+const uintptr_t P_LIVETRACK_ADDRESS = 0x18181E204;
 
-const uintptr_t Q_ENABLED_ADDRESS = 0x1817CA454;
-const uintptr_t Q_MINUTES_ADDRESS = 0x1817CAF34;
-const uintptr_t Q_PRIVAT_SESSION_ADDRESS = 0x1817CC4F4;
-const uintptr_t Q_STINT_LIMIT_ADDRESS = 0x1817CBA14;
-const uintptr_t Q_LAPS_LIMIT_ADDRESS = 0x1817CBBE4;
-const uintptr_t Q_STARTTIME_ADDRESS = 0x1817CF5E4;
-const uintptr_t Q_TIME_PROG_ADDRESS = 0x1817CD544;
-const uintptr_t Q_WEATHER_SLOTS_ADDRESS = 0x1817CD8E4;
-const uintptr_t Q_WEATHER_SLOT1_ADDRESS = 0x1817CDAB4;
-const uintptr_t Q_WEATHER_SLOT2_ADDRESS = 0x1817CE024;
-const uintptr_t Q_WEATHER_SLOT3_ADDRESS = 0x1817CE594;
-const uintptr_t Q_WEATHER_SLOT4_ADDRESS = 0x1817CEB04;
-const uintptr_t Q_WEATHER_PROG_ADDRESS = 0x1817CD714;
-const uintptr_t Q_LIVETRACK_ADDRESS = 0x1817D00C4;
+// Quali
+const uintptr_t Q_ENABLED_ADDRESS = 0x181825284;
+const uintptr_t Q_MINUTES_ADDRESS = 0x181825D64;
+const uintptr_t Q_PRIVAT_SESSION_ADDRESS = 0x181827324;
+const uintptr_t Q_STINT_LIMIT_ADDRESS = 0x181826844;
+const uintptr_t Q_LAPS_LIMIT_ADDRESS = 0x181826A14;
+const uintptr_t Q_STARTTIME_ADDRESS = 0x18182A5E4;
+const uintptr_t Q_TIME_PROG_ADDRESS = 0x181828544;
+const uintptr_t Q_WEATHER_SLOTS_ADDRESS = 0x1818288E4;
+const uintptr_t Q_WEATHER_SLOT1_ADDRESS = 0x181828AB4;
+const uintptr_t Q_WEATHER_SLOT2_ADDRESS = 0x181829024;
+const uintptr_t Q_WEATHER_SLOT3_ADDRESS = 0x181829594;
+const uintptr_t Q_WEATHER_SLOT4_ADDRESS = 0x181829B04;
+const uintptr_t Q_WEATHER_PROG_ADDRESS = 0x181828714;
+const uintptr_t Q_LIVETRACK_ADDRESS = 0x18182B0C4;
 
-const uintptr_t R_DURATION_TYPE_ADDRESS = 0x1818AE1D4;
-const uintptr_t R_MINUTES_ADDRESS = 0x1818AE574;
-const uintptr_t R_EXTRA_LAP_ADDRESS = 0x1818AE744;
-const uintptr_t R_LAPS_ADDRESS = 0x1818AE3A4;
-const uintptr_t R_DATE_TYPE_ADDRESS = 0x1818B26B4;
-const uintptr_t R_CUSTOM_DAY_ADDRESS = 0x1818B2FC4;
-const uintptr_t R_CUSTOM_MONTH_ADDRESS = 0x1818B3194;
-const uintptr_t R_CUSTOM_YEAR_ADDRESS = 0x1818B3364;
-const uintptr_t R_STARTTIME_ADDRESS = 0x1818B2C24;
-const uintptr_t R_TIME_PROG_ADDRESS = 0x1818B0B84;
-const uintptr_t R_WEATHER_SLOTS_ADDRESS = 0x1818B0F24;
-const uintptr_t R_WEATHER_SLOT1_ADDRESS = 0x1818B10F4;
-const uintptr_t R_WEATHER_SLOT2_ADDRESS = 0x1818B1664;
-const uintptr_t R_WEATHER_SLOT3_ADDRESS = 0x1818B1BD4;
-const uintptr_t R_WEATHER_SLOT4_ADDRESS = 0x1818B2144;
-const uintptr_t R_WEATHER_PROG_ADDRESS = 0x1818B0D54;
-const uintptr_t R_START_TYPE_ADDRESS = 0x1818AFD04;
-const uintptr_t R_FORMATION_LAP_ADDRESS = 0x1818B07E4;
-const uintptr_t R_ALLOW_REFUEL_ADDRESS = 0x1818B0614;
-const uintptr_t R_MANDATORY_STOP_ADDRESS = 0x1818AFED4;
-const uintptr_t R_MANDATORY_TYRES_ADDRESS = 0x1818B00A4;
-const uintptr_t R_SCHEDULED_FCY_ADDRESS = 0x1818B0444;
-const uintptr_t R_LIVETRACK_ADDRESS = 0x1818B3704;
+// Race
+const uintptr_t R_DURATION_TYPE_ADDRESS = 0x18190D754;
+const uintptr_t R_MINUTES_ADDRESS = 0x18190DAF4;
+const uintptr_t R_EXTRA_LAP_ADDRESS = 0x18190DCC4;
+const uintptr_t R_LAPS_ADDRESS = 0x18190D924;
+const uintptr_t R_DATE_TYPE_ADDRESS = 0x181911E04;
+const uintptr_t R_CUSTOM_DAY_ADDRESS = 0x181912714;
+const uintptr_t R_CUSTOM_MONTH_ADDRESS = 0x1819128E4;
+const uintptr_t R_CUSTOM_YEAR_ADDRESS = 0x181912AB4;
+const uintptr_t R_STARTTIME_ADDRESS = 0x181912374;
+const uintptr_t R_TIME_PROG_ADDRESS = 0x1819102D4;
+const uintptr_t R_WEATHER_SLOTS_ADDRESS = 0x181910674;
+const uintptr_t R_WEATHER_SLOT1_ADDRESS = 0x181910844;
+const uintptr_t R_WEATHER_SLOT2_ADDRESS = 0x181910DB4;
+const uintptr_t R_WEATHER_SLOT3_ADDRESS = 0x181911324;
+const uintptr_t R_WEATHER_SLOT4_ADDRESS = 0x181911894;
+const uintptr_t R_WEATHER_PROG_ADDRESS = 0x1819104A4;
+const uintptr_t R_START_TYPE_ADDRESS = 0x18190F284;
+const uintptr_t R_FORMATION_LAP_ADDRESS = 0x18190FF34;
+const uintptr_t R_ALLOW_REFUEL_ADDRESS = 0x18190FD64;
+const uintptr_t R_MANDATORY_STOP_ADDRESS = 0x18190F454;
+const uintptr_t R_MANDATORY_TYRES_ADDRESS = 0x18190F624;
+const uintptr_t R_MANDATORY_COMPOUND_ADDRESS = 0x18190F7F4;
+const uintptr_t R_SCHEDULED_FCY_ADDRESS = 0x18190FB94;
+const uintptr_t R_LIVETRACK_ADDRESS = 0x181912E54;
 
-const uintptr_t OPP_FIELD_TYPE_ADDRESS = 0x1817BB884;
-const uintptr_t OPP_NUMBER_TYPE_ADDRESS = 0x1817BB144;
-const uintptr_t OPP_CUSTOM_NUMBER_ADDRESS = 0x1817BAF74;
-const uintptr_t OPP_AI_SKILL_ADDRESS = 0x1817BBDF4;
-const uintptr_t OPP_AI_RAIN_ADDRESS = 0x1817BC704;
-const uintptr_t OPP_AI_TRACTION_ADDRESS = 0x1817BC364;
-const uintptr_t OPP_AI_BREAKING_ADDRESS = 0x1817BC534;
-const uintptr_t OPP_AI_AGGRESSION_ADDRESS = 0x1817BBFC4;
-const uintptr_t OPP_AI_ERRORS_ADDRESS = 0x1817BCAA4;
-const uintptr_t OPP_PLR_GRID_POS_ADDRESS = 0x1817BD014;
-const uintptr_t OPP_PLR_CUSTOM_POS_ADDRESS = 0x1817BD3B4;
+// Opponents
+const uintptr_t OPP_FIELD_TYPE_ADDRESS = 0x181815F74;
+const uintptr_t OPP_NUMBER_TYPE_ADDRESS = 0x181815834;
+const uintptr_t OPP_CUSTOM_NUMBER_ADDRESS = 0x181815664;
+const uintptr_t OPP_AI_SKILL_ADDRESS = 0x1818164E4;
+const uintptr_t OPP_AI_RAIN_ADDRESS = 0x181816DF4;
+const uintptr_t OPP_AI_TRACTION_ADDRESS = 0x1818166B4;
+const uintptr_t OPP_AI_BREAKING_ADDRESS = 0x181816A54;
+const uintptr_t OPP_AI_VS_AI_ADDRESS = 0x181817194;
+const uintptr_t OPP_AI_VS_PLR_ADDRESS = 0x181817364;
+const uintptr_t OPP_AI_ERRORS_ADDRESS = 0x181817534;
+const uintptr_t OPP_PLR_GRID_POS_ADDRESS = 0x181817AA4;
+const uintptr_t OPP_PLR_CUSTOM_POS_ADDRESS = 0x181817E44;
 
-const uintptr_t RUL_ENABLED_ADDRESS = 0x1818BE154;
-const uintptr_t RUL_TRACK_LIMITS_ADDRESS = 0x1818BD674;
-const uintptr_t RUL_DRIVE_THRU_ADDRESS = 0x1818BE324;
-const uintptr_t RUL_PIT_EXIT_ADDRESS = 0x1818BEA64;
-const uintptr_t RUL_FULL_YELLOW_ADDRESS = 0x1818BFE54;
-const uintptr_t RUL_SPEED_LIMIT_ADDRESS = 0x1818BDF84;
-const uintptr_t RUL_LIMITED_SETUP_ADDRESS = 0x1818C01F4;
-
-const uintptr_t CLASS_ROOT_ADDRESS = 0x1818C05C0;
+// Rules & Penalties
+const uintptr_t RUL_ENABLED_ADDRESS = 0x18191DA74;
+const uintptr_t RUL_TRACK_LIMITS_ADDRESS = 0x18191CF94;
+const uintptr_t RUL_DRIVE_THRU_ADDRESS = 0x18191DC44;
+const uintptr_t RUL_PIT_EXIT_ADDRESS = 0x18191E384;
+const uintptr_t RUL_FULL_YELLOW_ADDRESS = 0x18191F774;
+const uintptr_t RUL_SPEED_LIMIT_ADDRESS = 0x18191D8A4;
+const uintptr_t RUL_LIMITED_SETUP_ADDRESS = 0x18191FB14;
 
 namespace P {
     static const std::vector<std::string> Car =                     { "Vehicle", "Car" };
@@ -170,6 +176,7 @@ namespace P {
     static const std::vector<std::string> RaceAllowRefueling =      { "Race", "AllowRefueling" };
     static const std::vector<std::string> RaceMandatoryPitStop =    { "Race", "MandatoryPitStop" };
     static const std::vector<std::string> RaceMandatoryTyres =      { "Race", "MandatoryTyres" };
+    static const std::vector<std::string> RaceMandatoryCompound =   { "Race", "MandatoryCompound" };
     static const std::vector<std::string> RaceScheduledFCY =        { "Race", "ScheduledFCY" };
     static const std::vector<std::string> RaceLivetrack =           { "Race", "Livetrack" };
 
@@ -180,7 +187,8 @@ namespace P {
     static const std::vector<std::string> OppAiRainAbility =        { "Opponents", "AiRainAbility" };
     static const std::vector<std::string> OppAiTraction =           { "Opponents", "AiTraction" };
     static const std::vector<std::string> OppAiBreaking =           { "Opponents", "AiBreaking" };
-    static const std::vector<std::string> OppAiAggressiveness =     { "Opponents", "AiAggressiveness" };
+    static const std::vector<std::string> OppAiVsAi =               { "Opponents", "AiVsAi" };
+    static const std::vector<std::string> OppAiVsPlayer =           { "Opponents", "AiVsPlayer" };
     static const std::vector<std::string> OppAiErrorMultiplier =    { "Opponents", "AiErrorMultiplier" };
     static const std::vector<std::string> OppPlayerGridPosition =   { "Opponents", "PlayerGridPosition" };
     static const std::vector<std::string> OppCustomGridPosition =   { "Opponents", "CustomGridPosition" };
@@ -195,61 +203,62 @@ namespace P {
 }
 
 static const IntSetting SETTINGS[] = {
-    { &P::Car,                  VEH_CAR_ADDRESS },
-    { &P::Livery,               VEH_LIVERY_ADDRESS },
+    { &P::Car,                      VEH_CAR_ADDRESS },
+    { &P::Livery,                   VEH_LIVERY_ADDRESS },
 
-    { &P::Track,                TRACK_ADDRESS },
+    { &P::Track,                    TRACK_ADDRESS },
 
-    { &P::PracticeEnabled,      P_ENABLED_ADDRESS },
-    { &P::PracticeMinutes,      P_MINUTES_ADDRESS },
-    { &P::PracticeStartTime,    P_STARTTIME_ADDRESS },
-    { &P::PracticeTimeProg,     P_TIME_PROG_ADDRESS },
-    { &P::PracticeWeatherSlots, P_WEATHER_SLOTS_ADDRESS },
-    { &P::PracticeWeatherSlot1, P_WEATHER_SLOT1_ADDRESS },
-    { &P::PracticeWeatherSlot2, P_WEATHER_SLOT2_ADDRESS },
-    { &P::PracticeWeatherSlot3, P_WEATHER_SLOT3_ADDRESS },
-    { &P::PracticeWeatherSlot4, P_WEATHER_SLOT4_ADDRESS },
-    { &P::PracticeWeatherProg,  P_WEATHER_PROG_ADDRESS },
-    { &P::PracticeLivetrack,    P_LIVETRACK_ADDRESS },
+    { &P::PracticeEnabled,          P_ENABLED_ADDRESS },
+    { &P::PracticeMinutes,          P_MINUTES_ADDRESS },
+    { &P::PracticeStartTime,        P_STARTTIME_ADDRESS },
+    { &P::PracticeTimeProg,         P_TIME_PROG_ADDRESS },
+    { &P::PracticeWeatherSlots,     P_WEATHER_SLOTS_ADDRESS },
+    { &P::PracticeWeatherSlot1,     P_WEATHER_SLOT1_ADDRESS },
+    { &P::PracticeWeatherSlot2,     P_WEATHER_SLOT2_ADDRESS },
+    { &P::PracticeWeatherSlot3,     P_WEATHER_SLOT3_ADDRESS },
+    { &P::PracticeWeatherSlot4,     P_WEATHER_SLOT4_ADDRESS },
+    { &P::PracticeWeatherProg,      P_WEATHER_PROG_ADDRESS },
+    { &P::PracticeLivetrack,        P_LIVETRACK_ADDRESS },
 
-    { &P::QualiEnabled,         Q_ENABLED_ADDRESS },
-    { &P::QualiMinutes,         Q_MINUTES_ADDRESS },
-    { &P::QualiPrivateSession,  Q_PRIVAT_SESSION_ADDRESS },
-    { &P::QualiStintLimit,      Q_STINT_LIMIT_ADDRESS },
-    { &P::QualiLapsLimit,       Q_LAPS_LIMIT_ADDRESS },
-    { &P::QualiStartTime,       Q_STARTTIME_ADDRESS },
-    { &P::QualiTimeProg,        Q_TIME_PROG_ADDRESS },
-    { &P::QualiWeatherSlots,    Q_WEATHER_SLOTS_ADDRESS },
-    { &P::QualiWeatherSlot1,    Q_WEATHER_SLOT1_ADDRESS },
-    { &P::QualiWeatherSlot2,    Q_WEATHER_SLOT2_ADDRESS },
-    { &P::QualiWeatherSlot3,    Q_WEATHER_SLOT3_ADDRESS },
-    { &P::QualiWeatherSlot4,    Q_WEATHER_SLOT4_ADDRESS },
-    { &P::QualiWeatherProg,     Q_WEATHER_PROG_ADDRESS },
-    { &P::QualiLivetrack,       Q_LIVETRACK_ADDRESS },
+    { &P::QualiEnabled,             Q_ENABLED_ADDRESS },
+    { &P::QualiMinutes,             Q_MINUTES_ADDRESS },
+    { &P::QualiPrivateSession,      Q_PRIVAT_SESSION_ADDRESS },
+    { &P::QualiStintLimit,          Q_STINT_LIMIT_ADDRESS },
+    { &P::QualiLapsLimit,           Q_LAPS_LIMIT_ADDRESS },
+    { &P::QualiStartTime,           Q_STARTTIME_ADDRESS },
+    { &P::QualiTimeProg,            Q_TIME_PROG_ADDRESS },
+    { &P::QualiWeatherSlots,        Q_WEATHER_SLOTS_ADDRESS },
+    { &P::QualiWeatherSlot1,        Q_WEATHER_SLOT1_ADDRESS },
+    { &P::QualiWeatherSlot2,        Q_WEATHER_SLOT2_ADDRESS },
+    { &P::QualiWeatherSlot3,        Q_WEATHER_SLOT3_ADDRESS },
+    { &P::QualiWeatherSlot4,        Q_WEATHER_SLOT4_ADDRESS },
+    { &P::QualiWeatherProg,         Q_WEATHER_PROG_ADDRESS },
+    { &P::QualiLivetrack,           Q_LIVETRACK_ADDRESS },
 
-    { &P::RaceDurType,          R_DURATION_TYPE_ADDRESS },
-    { &P::RaceMinutes,          R_MINUTES_ADDRESS },
-    { &P::RaceExtraLap,         R_EXTRA_LAP_ADDRESS },
-    { &P::RaceLaps,             R_LAPS_ADDRESS },
-    { &P::RaceDateType,         R_DATE_TYPE_ADDRESS },
-    { &P::RaceCustomDay,        R_CUSTOM_DAY_ADDRESS },
-    { &P::RaceCustomMonth,      R_CUSTOM_MONTH_ADDRESS },
-    { &P::RaceCustomYear,       R_CUSTOM_YEAR_ADDRESS },
-    { &P::RaceStartTime,        R_STARTTIME_ADDRESS },
-    { &P::RaceTimeProg,         R_TIME_PROG_ADDRESS },
-    { &P::RaceWeatherSlots,     R_WEATHER_SLOTS_ADDRESS },
-    { &P::RaceWeatherSlot1,     R_WEATHER_SLOT1_ADDRESS },
-    { &P::RaceWeatherSlot2,     R_WEATHER_SLOT2_ADDRESS },
-    { &P::RaceWeatherSlot3,     R_WEATHER_SLOT3_ADDRESS },
-    { &P::RaceWeatherSlot4,     R_WEATHER_SLOT4_ADDRESS },
-    { &P::RaceWeatherProg,      R_WEATHER_PROG_ADDRESS },
-    { &P::RaceStartType,        R_START_TYPE_ADDRESS },
-    { &P::RaceFormationLap,     R_FORMATION_LAP_ADDRESS },
-    { &P::RaceAllowRefueling,   R_ALLOW_REFUEL_ADDRESS },
-    { &P::RaceMandatoryPitStop, R_MANDATORY_STOP_ADDRESS },
-    { &P::RaceMandatoryTyres,   R_MANDATORY_TYRES_ADDRESS },
-    { &P::RaceScheduledFCY,     R_SCHEDULED_FCY_ADDRESS },
-    { &P::RaceLivetrack,        R_LIVETRACK_ADDRESS },
+    { &P::RaceDurType,              R_DURATION_TYPE_ADDRESS },
+    { &P::RaceMinutes,              R_MINUTES_ADDRESS },
+    { &P::RaceExtraLap,             R_EXTRA_LAP_ADDRESS },
+    { &P::RaceLaps,                 R_LAPS_ADDRESS },
+    { &P::RaceDateType,             R_DATE_TYPE_ADDRESS },
+    { &P::RaceCustomDay,            R_CUSTOM_DAY_ADDRESS },
+    { &P::RaceCustomMonth,          R_CUSTOM_MONTH_ADDRESS },
+    { &P::RaceCustomYear,           R_CUSTOM_YEAR_ADDRESS },
+    { &P::RaceStartTime,            R_STARTTIME_ADDRESS },
+    { &P::RaceTimeProg,             R_TIME_PROG_ADDRESS },
+    { &P::RaceWeatherSlots,         R_WEATHER_SLOTS_ADDRESS },
+    { &P::RaceWeatherSlot1,         R_WEATHER_SLOT1_ADDRESS },
+    { &P::RaceWeatherSlot2,         R_WEATHER_SLOT2_ADDRESS },
+    { &P::RaceWeatherSlot3,         R_WEATHER_SLOT3_ADDRESS },
+    { &P::RaceWeatherSlot4,         R_WEATHER_SLOT4_ADDRESS },
+    { &P::RaceWeatherProg,          R_WEATHER_PROG_ADDRESS },
+    { &P::RaceStartType,            R_START_TYPE_ADDRESS },
+    { &P::RaceFormationLap,         R_FORMATION_LAP_ADDRESS },
+    { &P::RaceAllowRefueling,       R_ALLOW_REFUEL_ADDRESS },
+    { &P::RaceMandatoryPitStop,     R_MANDATORY_STOP_ADDRESS },
+    { &P::RaceMandatoryTyres,       R_MANDATORY_TYRES_ADDRESS },
+    { &P::RaceMandatoryCompound,    R_MANDATORY_COMPOUND_ADDRESS },
+    { &P::RaceScheduledFCY,         R_SCHEDULED_FCY_ADDRESS },
+    { &P::RaceLivetrack,            R_LIVETRACK_ADDRESS },
 
     { &P::OppFieldType,             OPP_FIELD_TYPE_ADDRESS },
     { &P::OppNumberType,            OPP_NUMBER_TYPE_ADDRESS },
@@ -258,7 +267,8 @@ static const IntSetting SETTINGS[] = {
     { &P::OppAiRainAbility,         OPP_AI_RAIN_ADDRESS },
     { &P::OppAiTraction,            OPP_AI_TRACTION_ADDRESS },
     { &P::OppAiBreaking,            OPP_AI_BREAKING_ADDRESS },
-    { &P::OppAiAggressiveness,      OPP_AI_AGGRESSION_ADDRESS },
+    { &P::OppAiVsAi,                OPP_AI_VS_AI_ADDRESS },
+    { &P::OppAiVsPlayer,            OPP_AI_VS_PLR_ADDRESS },
     { &P::OppAiErrorMultiplier,     OPP_AI_ERRORS_ADDRESS },
     { &P::OppPlayerGridPosition,    OPP_PLR_GRID_POS_ADDRESS },
     { &P::OppCustomGridPosition,    OPP_PLR_CUSTOM_POS_ADDRESS },
@@ -282,7 +292,7 @@ bool InstallCarHook() {
     static const uint8_t orig[7] = { 0x41, 0x8B, 0xD4, 0x48, 0x89, 0x45, 0x40 };
     uint8_t cur[7] = {};
     if (!SafeRead(site, cur, sizeof(cur)) || memcmp(cur, orig, sizeof(orig)) != 0) {
-        Log("[CAR] Originalbytes an 0x%llX stimmen nicht, Hook nicht installiert.\n", (unsigned long long)site);
+        Log("[CAR] Original bytes at 0x%llX not right. Hook not installed.\n", (unsigned long long)site);
         return false;
     }
 
@@ -293,7 +303,7 @@ bool InstallCarHook() {
         if (cave) break;
     }
     if (!cave) {
-        Log("[CAR] Kein Speicher in Reichweite des Moduls.\n");
+        Log("[CAR] No memory reachable near the module.\n");
         return false;
     }
     memset(cave, 0xCC, 0x1000);
@@ -318,7 +328,7 @@ bool InstallCarHook() {
 
     DWORD oldProtect;
     if (!VirtualProtect((void*)site, sizeof(patch), PAGE_EXECUTE_READWRITE, &oldProtect)) {
-        Log("[CAR] VirtualProtect fehlgeschlagen.\n");
+        Log("[CAR] VirtualProtect failed.\n");
         return false;
     }
     memcpy((void*)site, patch, sizeof(patch));
@@ -326,7 +336,7 @@ bool InstallCarHook() {
     FlushInstructionCache(GetCurrentProcess(), (void*)site, sizeof(patch));
 
     g_forceCarAddr = (uintptr_t)(cave + 0x100);
-    Log("[CAR] Hook installiert: site=0x%llX cave=0x%llX\n",
+    Log("[CAR] Hook installed: site=0x%llX cave=0x%llX\n",
         (unsigned long long)site, (unsigned long long)cave);
     return true;
 }
