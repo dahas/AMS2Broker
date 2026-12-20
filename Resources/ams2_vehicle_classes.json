@@ -129,6 +129,11 @@
         "translated_name" : "Formula USA Gen1"
       },
       {
+        "value" : 2026534228,
+        "name" : "F-Classic_Gen5",
+        "translated_name" : "Formula Classic Gen5"
+      },
+      {
         "value" : 2084530285,
         "name" : "F-USA_Gen2",
         "translated_name" : "Formula USA Gen2"

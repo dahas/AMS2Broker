@@ -1117,10 +1117,6 @@
           {
             "id" : 61,
             "name" : "Gunmetal Pearl"
-          },
-          {
-            "id" : 65,
-            "name" : "Carbon"
           }
         ],
         "class" : "Supercars"
@@ -2185,7 +2181,7 @@
             "name" : "McLaren MP4/5B #28"
           }
         ],
-        "class" : "F-Classic_Gen3"
+        "class" : "F-Classic_Gen4"
       },
       {
         "id" : 271036494,
@@ -2200,7 +2196,7 @@
             "name" : "McLaren MP4/6 #2"
           }
         ],
-        "class" : "F-Classic_Gen4"
+        "class" : "F-Classic_Gen5"
       },
       {
         "id" : -520644472,
@@ -2231,6 +2227,66 @@
           }
         ],
         "class" : "F-Hitech_Gen2"
+      },
+      {
+        "id" : 1697202411,
+        "name" : "McLaren MP4/16",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "McLaren MP4/16 #3"
+          },
+          {
+            "id" : 51,
+            "name" : "McLaren MP4/16 #4"
+          }
+        ],
+        "class" : "F-V10_Gen2"
+      },
+      {
+        "id" : 759947567,
+        "name" : "McLaren MP4/20",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "McLaren MP4/20 #9"
+          },
+          {
+            "id" : 51,
+            "name" : "McLaren MP4/20 #10"
+          }
+        ],
+        "class" : "F-V10_Gen3"
+      },
+      {
+        "id" : 1466589629,
+        "name" : "McLaren MP4/23",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "McLaren MP4/23 #22"
+          },
+          {
+            "id" : 51,
+            "name" : "McLaren MP4/23 #23"
+          }
+        ],
+        "class" : "F-V8_Gen2"
+      },
+      {
+        "id" : 1876598288,
+        "name" : "McLaren Honda MP4/5",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "McLaren MP4/5 #1"
+          },
+          {
+            "id" : 51,
+            "name" : "McLaren MP4/5 #2"
+          }
+        ],
+        "class" : "F-Classic_Gen3"
       },
       {
         "id" : 697161929,
@@ -2465,6 +2521,130 @@
         "liveries" : [
           {
             "id" : 50,
+            "name" : "Scuderia Forza #27"
+          },
+          {
+            "id" : 51,
+            "name" : "Scuderia Forza #28"
+          }
+        ],
+        "class" : "F-Classic_Gen3"
+      },
+      {
+        "id" : -1662617552,
+        "name" : "Formula Classic Gen3 Model2",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "AntLar Racing #29"
+          },
+          {
+            "id" : 51,
+            "name" : "AntLar Racing #30"
+          }
+        ],
+        "class" : "F-Classic_Gen3"
+      },
+      {
+        "id" : -1828044943,
+        "name" : "Formula Classic Gen3 Model3",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "Didcot Racing #5"
+          },
+          {
+            "id" : 51,
+            "name" : "Didcot Racing #6"
+          }
+        ],
+        "class" : "F-Classic_Gen3"
+      },
+      {
+        "id" : 264295457,
+        "name" : "Formula Classic Gen3 Model4",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "Surrey Racing #3"
+          },
+          {
+            "id" : 51,
+            "name" : "Surrey Racing #4"
+          },
+          {
+            "id" : 52,
+            "name" : "Bradley Motorsports #7"
+          },
+          {
+            "id" : 53,
+            "name" : "Bradley Motorsports #8"
+          },
+          {
+            "id" : 54,
+            "name" : "Bolt-Work G.P. #9"
+          },
+          {
+            "id" : 55,
+            "name" : "Bolt-Work G.P. #10"
+          },
+          {
+            "id" : 56,
+            "name" : "Team Hornsey #11"
+          },
+          {
+            "id" : 57,
+            "name" : "Team Hornsey #12"
+          },
+          {
+            "id" : 58,
+            "name" : "Newcyan Racing #15"
+          },
+          {
+            "id" : 59,
+            "name" : "Newcyan Racing #16"
+          },
+          {
+            "id" : 60,
+            "name" : "United Racing #19"
+          },
+          {
+            "id" : 61,
+            "name" : "United Racing #20"
+          },
+          {
+            "id" : 62,
+            "name" : "DLA Scuderia Italia #21"
+          },
+          {
+            "id" : 63,
+            "name" : "DLA Scuderia Italia #22"
+          },
+          {
+            "id" : 64,
+            "name" : "Scuderia Faenza Girardi #23"
+          },
+          {
+            "id" : 65,
+            "name" : "Scuderia Faenza Girardi #24"
+          },
+          {
+            "id" : 66,
+            "name" : "Lione G.P. #25"
+          },
+          {
+            "id" : 67,
+            "name" : "Lione G.P. #26"
+          }
+        ],
+        "class" : "F-Classic_Gen3"
+      },
+      {
+        "id" : 1294128988,
+        "name" : "Formula Classic Gen4 Model1",
+        "liveries" : [
+          {
+            "id" : 50,
             "name" : "Team Hornsey #14"
           },
           {
@@ -2488,11 +2668,11 @@
             "name" : "Scuderia Forza #36"
           }
         ],
-        "class" : "F-Classic_Gen3"
+        "class" : "F-Classic_Gen4"
       },
       {
-        "id" : -1662617552,
-        "name" : "Formula Classic Gen3 Model2",
+        "id" : 157362639,
+        "name" : "Formula Classic Gen4 Model2",
         "liveries" : [
           {
             "id" : 50,
@@ -2519,11 +2699,11 @@
             "name" : "Surrey Racing #26"
           }
         ],
-        "class" : "F-Classic_Gen3"
+        "class" : "F-Classic_Gen4"
       },
       {
-        "id" : -1828044943,
-        "name" : "Formula Classic Gen3 Model3",
+        "id" : 121318055,
+        "name" : "Formula Classic Gen4 Model3",
         "liveries" : [
           {
             "id" : 50,
@@ -2534,11 +2714,11 @@
             "name" : "Didcot Racing #6"
           }
         ],
-        "class" : "F-Classic_Gen3"
+        "class" : "F-Classic_Gen4"
       },
       {
-        "id" : 264295457,
-        "name" : "Formula Classic Gen3 Model4",
+        "id" : 657177974,
+        "name" : "Formula Classic Gen4 Model4",
         "liveries" : [
           {
             "id" : 50,
@@ -2581,11 +2761,11 @@
             "name" : "Scuderia Faenza Girardi #33"
           }
         ],
-        "class" : "F-Classic_Gen3"
+        "class" : "F-Classic_Gen4"
       },
       {
-        "id" : 1294128988,
-        "name" : "Formula Classic Gen4 Model1",
+        "id" : 472731367,
+        "name" : "Formula Classic Gen5 Model1",
         "liveries" : [
           {
             "id" : 50,
@@ -2620,11 +2800,11 @@
             "name" : "Scuderia Forza #36"
           }
         ],
-        "class" : "F-Classic_Gen4"
+        "class" : "F-Classic_Gen5"
       },
       {
-        "id" : 157362639,
-        "name" : "Formula Classic Gen4 Model2",
+        "id" : 218450709,
+        "name" : "Formula Classic Gen5 Model2",
         "liveries" : [
           {
             "id" : 50,
@@ -2659,11 +2839,11 @@
             "name" : "DLA Scuderia Italia #33"
           }
         ],
-        "class" : "F-Classic_Gen4"
+        "class" : "F-Classic_Gen5"
       },
       {
-        "id" : 121318055,
-        "name" : "Formula Classic Gen4 Model3",
+        "id" : 1943151168,
+        "name" : "Formula Classic Gen5 Model3",
         "liveries" : [
           {
             "id" : 50,
@@ -2698,7 +2878,7 @@
             "name" : "Bolt-Work G.P. #51"
           }
         ],
-        "class" : "F-Classic_Gen4"
+        "class" : "F-Classic_Gen5"
       },
       {
         "id" : -546064616,

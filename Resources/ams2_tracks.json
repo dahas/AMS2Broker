@@ -382,7 +382,7 @@
       {
         "id" : -1899621736,
         "name" : "Fontana_SCC",
-        "gridsize" : 30,
+        "gridsize" : 32,
         "default_day" : 30,
         "default_month" : 5,
         "default_year" : 2022
@@ -722,6 +722,14 @@
         "default_day" : 1,
         "default_month" : 11,
         "default_year" : 2020
+      },
+      {
+        "id" : 907167774,
+        "name" : "Istanbul_GP",
+        "gridsize" : 32,
+        "default_day" : 10,
+        "default_month" : 10,
+        "default_year" : 2021
       },
       {
         "id" : -89774641,
@@ -1719,16 +1727,16 @@
         "id" : 2035789624,
         "name" : "Watkins_Glen_S",
         "gridsize" : 32,
-        "default_day" : 1,
-        "default_month" : 10,
+        "default_day" : 5,
+        "default_month" : 7,
         "default_year" : 2021
       },
       {
         "id" : -619438500,
         "name" : "Watkins_Glen_SIL",
         "gridsize" : 32,
-        "default_day" : 1,
-        "default_month" : 10,
+        "default_day" : 24,
+        "default_month" : 5,
         "default_year" : 2021
       },
       {
@@ -1840,7 +1848,7 @@
         "name" : "Watkins_Glen_STT",
         "gridsize" : 20,
         "default_day" : 1,
-        "default_month" : 10,
+        "default_month" : 8,
         "default_year" : 2021
       }
     ]

@@ -19,6 +19,7 @@
 const int SERVER_PORT = GetServerPort();
 
 const bool USE_CAR_HOOK = false;
+const bool LOG_MISSING_KEYS = true;
 const uintptr_t CAR_HOOK_RVA = 0x3FD3D1;
 
 const uintptr_t CLASS_ROOT_ADDR = 0x1818C05C0; // IGNORED FOR NOW! And wrong since 1.7.
@@ -123,83 +124,83 @@ const uintptr_t RUL_SPEED_LIMIT_ADDRESS = 0x18191D8A4;
 const uintptr_t RUL_LIMITED_SETUP_ADDRESS = 0x18191FB14;
 
 namespace P {
-    static const std::vector<std::string> Car =                     { "Vehicle", "Car" };
-    static const std::vector<std::string> Livery =                  { "Vehicle", "Livery" };
+    static const std::vector<std::string> Car = { "Vehicle", "Car" };
+    static const std::vector<std::string> Livery = { "Vehicle", "Livery" };
 
-    static const std::vector<std::string> Track =                   { "Track" };
+    static const std::vector<std::string> Track = { "Track" };
 
-    static const std::vector<std::string> PracticeEnabled =         { "Practice", "Enabled" };
-    static const std::vector<std::string> PracticeMinutes =         { "Practice", "Minutes" };
-    static const std::vector<std::string> PracticeStartTime =       { "Practice", "StartTime" };
-    static const std::vector<std::string> PracticeTimeProg =        { "Practice", "TimeProgression" };
-    static const std::vector<std::string> PracticeWeatherSlots =    { "Practice", "WeatherSlots" };
-    static const std::vector<std::string> PracticeWeatherSlot1 =    { "Practice", "WeatherSlot1" };
-    static const std::vector<std::string> PracticeWeatherSlot2 =    { "Practice", "WeatherSlot2" };
-    static const std::vector<std::string> PracticeWeatherSlot3 =    { "Practice", "WeatherSlot3" };
-    static const std::vector<std::string> PracticeWeatherSlot4 =    { "Practice", "WeatherSlot4" };
-    static const std::vector<std::string> PracticeWeatherProg =     { "Practice", "WeatherProgression" };
-    static const std::vector<std::string> PracticeLivetrack =       { "Practice", "Livetrack" };
+    static const std::vector<std::string> PracticeEnabled = { "Practice", "Enabled" };
+    static const std::vector<std::string> PracticeMinutes = { "Practice", "Minutes" };
+    static const std::vector<std::string> PracticeStartTime = { "Practice", "StartTime" };
+    static const std::vector<std::string> PracticeTimeProg = { "Practice", "TimeProgression" };
+    static const std::vector<std::string> PracticeWeatherSlots = { "Practice", "WeatherSlots" };
+    static const std::vector<std::string> PracticeWeatherSlot1 = { "Practice", "WeatherSlot1" };
+    static const std::vector<std::string> PracticeWeatherSlot2 = { "Practice", "WeatherSlot2" };
+    static const std::vector<std::string> PracticeWeatherSlot3 = { "Practice", "WeatherSlot3" };
+    static const std::vector<std::string> PracticeWeatherSlot4 = { "Practice", "WeatherSlot4" };
+    static const std::vector<std::string> PracticeWeatherProg = { "Practice", "WeatherProgression" };
+    static const std::vector<std::string> PracticeLivetrack = { "Practice", "Livetrack" };
 
-    static const std::vector<std::string> QualiEnabled =            { "Qualifying", "Enabled" };
-    static const std::vector<std::string> QualiMinutes =            { "Qualifying", "Minutes" };
-    static const std::vector<std::string> QualiPrivateSession =     { "Qualifying", "PrivateSession" };
-    static const std::vector<std::string> QualiStintLimit =         { "Qualifying", "StintLimit" };
-    static const std::vector<std::string> QualiLapsLimit =          { "Qualifying", "LapsLimit" };
-    static const std::vector<std::string> QualiStartTime =          { "Qualifying", "StartTime" };
-    static const std::vector<std::string> QualiTimeProg =           { "Qualifying", "TimeProgression" };
-    static const std::vector<std::string> QualiWeatherSlots =       { "Qualifying", "WeatherSlots" };
-    static const std::vector<std::string> QualiWeatherSlot1 =       { "Qualifying", "WeatherSlot1" };
-    static const std::vector<std::string> QualiWeatherSlot2 =       { "Qualifying", "WeatherSlot2" };
-    static const std::vector<std::string> QualiWeatherSlot3 =       { "Qualifying", "WeatherSlot3" };
-    static const std::vector<std::string> QualiWeatherSlot4 =       { "Qualifying", "WeatherSlot4" };
-    static const std::vector<std::string> QualiWeatherProg =        { "Qualifying", "WeatherProgression" };
-    static const std::vector<std::string> QualiLivetrack =          { "Qualifying", "Livetrack" };
+    static const std::vector<std::string> QualiEnabled = { "Qualifying", "Enabled" };
+    static const std::vector<std::string> QualiMinutes = { "Qualifying", "Minutes" };
+    static const std::vector<std::string> QualiPrivateSession = { "Qualifying", "PrivateSession" };
+    static const std::vector<std::string> QualiStintLimit = { "Qualifying", "StintLimit" };
+    static const std::vector<std::string> QualiLapsLimit = { "Qualifying", "LapsLimit" };
+    static const std::vector<std::string> QualiStartTime = { "Qualifying", "StartTime" };
+    static const std::vector<std::string> QualiTimeProg = { "Qualifying", "TimeProgression" };
+    static const std::vector<std::string> QualiWeatherSlots = { "Qualifying", "WeatherSlots" };
+    static const std::vector<std::string> QualiWeatherSlot1 = { "Qualifying", "WeatherSlot1" };
+    static const std::vector<std::string> QualiWeatherSlot2 = { "Qualifying", "WeatherSlot2" };
+    static const std::vector<std::string> QualiWeatherSlot3 = { "Qualifying", "WeatherSlot3" };
+    static const std::vector<std::string> QualiWeatherSlot4 = { "Qualifying", "WeatherSlot4" };
+    static const std::vector<std::string> QualiWeatherProg = { "Qualifying", "WeatherProgression" };
+    static const std::vector<std::string> QualiLivetrack = { "Qualifying", "Livetrack" };
 
-    static const std::vector<std::string> RaceDurType =             { "Race", "DurationType" };
-    static const std::vector<std::string> RaceMinutes =             { "Race", "Minutes" };
-    static const std::vector<std::string> RaceExtraLap =            { "Race", "+1Lap" };
-    static const std::vector<std::string> RaceLaps =                { "Race", "Laps" };
-    static const std::vector<std::string> RaceDateType =            { "Race", "DateType" };
-    static const std::vector<std::string> RaceCustomDay =           { "Race", "CustomDay" };
-    static const std::vector<std::string> RaceCustomMonth =         { "Race", "CustomMonth" };
-    static const std::vector<std::string> RaceCustomYear =          { "Race", "CustomYear" };
-    static const std::vector<std::string> RaceStartTime =           { "Race", "StartTime" };
-    static const std::vector<std::string> RaceTimeProg =            { "Race", "TimeProgression" };
-    static const std::vector<std::string> RaceWeatherSlots =        { "Race", "WeatherSlots" };
-    static const std::vector<std::string> RaceWeatherSlot1 =        { "Race", "WeatherSlot1" };
-    static const std::vector<std::string> RaceWeatherSlot2 =        { "Race", "WeatherSlot2" };
-    static const std::vector<std::string> RaceWeatherSlot3 =        { "Race", "WeatherSlot3" };
-    static const std::vector<std::string> RaceWeatherSlot4 =        { "Race", "WeatherSlot4" };
-    static const std::vector<std::string> RaceWeatherProg =         { "Race", "WeatherProgression" };
-    static const std::vector<std::string> RaceStartType =           { "Race", "StartType" };
-    static const std::vector<std::string> RaceFormationLap =        { "Race", "FormationLap" };
-    static const std::vector<std::string> RaceAllowRefueling =      { "Race", "AllowRefueling" };
-    static const std::vector<std::string> RaceMandatoryPitStop =    { "Race", "MandatoryPitStop" };
-    static const std::vector<std::string> RaceMandatoryTyres =      { "Race", "MandatoryTyres" };
-    static const std::vector<std::string> RaceMandatoryCompound =   { "Race", "MandatoryCompound" };
-    static const std::vector<std::string> RaceScheduledFCY =        { "Race", "ScheduledFCY" };
-    static const std::vector<std::string> RaceLivetrack =           { "Race", "Livetrack" };
+    static const std::vector<std::string> RaceDurType = { "Race", "DurationType" };
+    static const std::vector<std::string> RaceMinutes = { "Race", "Minutes" };
+    static const std::vector<std::string> RaceExtraLap = { "Race", "+1Lap" };
+    static const std::vector<std::string> RaceLaps = { "Race", "Laps" };
+    static const std::vector<std::string> RaceDateType = { "Race", "DateType" };
+    static const std::vector<std::string> RaceCustomDay = { "Race", "CustomDay" };
+    static const std::vector<std::string> RaceCustomMonth = { "Race", "CustomMonth" };
+    static const std::vector<std::string> RaceCustomYear = { "Race", "CustomYear" };
+    static const std::vector<std::string> RaceStartTime = { "Race", "StartTime" };
+    static const std::vector<std::string> RaceTimeProg = { "Race", "TimeProgression" };
+    static const std::vector<std::string> RaceWeatherSlots = { "Race", "WeatherSlots" };
+    static const std::vector<std::string> RaceWeatherSlot1 = { "Race", "WeatherSlot1" };
+    static const std::vector<std::string> RaceWeatherSlot2 = { "Race", "WeatherSlot2" };
+    static const std::vector<std::string> RaceWeatherSlot3 = { "Race", "WeatherSlot3" };
+    static const std::vector<std::string> RaceWeatherSlot4 = { "Race", "WeatherSlot4" };
+    static const std::vector<std::string> RaceWeatherProg = { "Race", "WeatherProgression" };
+    static const std::vector<std::string> RaceStartType = { "Race", "StartType" };
+    static const std::vector<std::string> RaceFormationLap = { "Race", "FormationLap" };
+    static const std::vector<std::string> RaceAllowRefueling = { "Race", "AllowRefueling" };
+    static const std::vector<std::string> RaceMandatoryPitStop = { "Race", "MandatoryPitStop" };
+    static const std::vector<std::string> RaceMandatoryTyres = { "Race", "MandatoryTyres" };
+    static const std::vector<std::string> RaceMandatoryCompound = { "Race", "MandatoryCompound" };
+    static const std::vector<std::string> RaceScheduledFCY = { "Race", "ScheduledFCY" };
+    static const std::vector<std::string> RaceLivetrack = { "Race", "Livetrack" };
 
-    static const std::vector<std::string> OppFieldType =            { "Opponents", "FieldType" };
-    static const std::vector<std::string> OppNumberType =           { "Opponents", "NumberType" };
-    static const std::vector<std::string> OppCustomNumber =         { "Opponents", "CustomNumber" };
-    static const std::vector<std::string> OppAiSkill =              { "Opponents", "AiSkill" };
-    static const std::vector<std::string> OppAiRainAbility =        { "Opponents", "AiRainAbility" };
-    static const std::vector<std::string> OppAiTraction =           { "Opponents", "AiTraction" };
-    static const std::vector<std::string> OppAiBreaking =           { "Opponents", "AiBreaking" };
-    static const std::vector<std::string> OppAiVsAi =               { "Opponents", "AiVsAi" };
-    static const std::vector<std::string> OppAiVsPlayer =           { "Opponents", "AiVsPlayer" };
-    static const std::vector<std::string> OppAiErrorMultiplier =    { "Opponents", "AiErrorMultiplier" };
-    static const std::vector<std::string> OppPlayerGridPosition =   { "Opponents", "PlayerGridPosition" };
-    static const std::vector<std::string> OppCustomGridPosition =   { "Opponents", "CustomGridPosition" };
+    static const std::vector<std::string> OppFieldType = { "Opponents", "FieldType" };
+    static const std::vector<std::string> OppNumberType = { "Opponents", "NumberType" };
+    static const std::vector<std::string> OppCustomNumber = { "Opponents", "CustomNumber" };
+    static const std::vector<std::string> OppAiSkill = { "Opponents", "AiSkill" };
+    static const std::vector<std::string> OppAiRainAbility = { "Opponents", "AiRainAbility" };
+    static const std::vector<std::string> OppAiTraction = { "Opponents", "AiTraction" };
+    static const std::vector<std::string> OppAiBreaking = { "Opponents", "AiBreaking" };
+    static const std::vector<std::string> OppAiVsAi = { "Opponents", "AiVsAi" };
+    static const std::vector<std::string> OppAiVsPlayer = { "Opponents", "AiVsPlayer" };
+    static const std::vector<std::string> OppAiErrorMultiplier = { "Opponents", "AiErrorMultiplier" };
+    static const std::vector<std::string> OppPlayerGridPosition = { "Opponents", "PlayerGridPosition" };
+    static const std::vector<std::string> OppCustomGridPosition = { "Opponents", "CustomGridPosition" };
 
-    static const std::vector<std::string> RulEnabled =              { "Rules&Penalties", "Enabled" };
-    static const std::vector<std::string> RulWarningTrackLimits =   { "Rules&Penalties", "WarningTrackLimits" };
+    static const std::vector<std::string> RulEnabled = { "Rules&Penalties", "Enabled" };
+    static const std::vector<std::string> RulWarningTrackLimits = { "Rules&Penalties", "WarningTrackLimits" };
     static const std::vector<std::string> RulDriveThroughPenaltiy = { "Rules&Penalties", "DriveThroughPenaltiy" };
-    static const std::vector<std::string> RulPitExitPenaltiy =      { "Rules&Penalties", "PitExitPenaltiy" };
-    static const std::vector<std::string> RulFullCourseYellow =     { "Rules&Penalties", "FullCourseYellow" };
-    static const std::vector<std::string> RulPitSpeedLimit =        { "Rules&Penalties", "PitSpeedLimit" };
-    static const std::vector<std::string> RulLimitedSetup =         { "Rules&Penalties", "LimitedSetup" };
+    static const std::vector<std::string> RulPitExitPenaltiy = { "Rules&Penalties", "PitExitPenaltiy" };
+    static const std::vector<std::string> RulFullCourseYellow = { "Rules&Penalties", "FullCourseYellow" };
+    static const std::vector<std::string> RulPitSpeedLimit = { "Rules&Penalties", "PitSpeedLimit" };
+    static const std::vector<std::string> RulLimitedSetup = { "Rules&Penalties", "LimitedSetup" };
 }
 
 static const IntSetting SETTINGS[] = {
@@ -341,13 +342,56 @@ bool InstallCarHook() {
     return true;
 }
 
+static int HexVal(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    return -1;
+}
+
+static std::string DecodeSafeUnicodeEscapes(const std::string& in, int* decodedCount = nullptr) {
+    std::string out;
+    out.reserve(in.size());
+    int count = 0;
+    for (size_t i = 0; i < in.size(); ++i) {
+        if (in[i] != '\\' || i + 1 >= in.size()) { out += in[i]; continue; }
+        if (in[i + 1] == 'u' && i + 5 < in.size()) {
+            int h[4], ok = 1;
+            for (int k = 0; k < 4; ++k) { h[k] = HexVal(in[i + 2 + k]); if (h[k] < 0) ok = 0; }
+            if (ok) {
+                int code = (h[0] << 12) | (h[1] << 8) | (h[2] << 4) | h[3];
+                if (code >= 0x20 && code <= 0x7E && code != '"' && code != '\\') {
+                    out += (char)code;
+                    i += 5;
+                    ++count;
+                    continue;
+                }
+            }
+        }
+        out += in[i];
+        out += in[i + 1];
+        ++i;
+    }
+    if (decodedCount) *decodedCount = count;
+    return out;
+}
+
 bool ApplySettings(const std::string& json) {
     bool allOk = true;
     for (const auto& s : SETTINGS) {
         if (USE_CAR_HOOK && s.absoluteAddress == VEH_CAR_ADDRESS) continue;
 
+        std::string fullKeyPath;
+        for (size_t i = 0; i < s.path->size(); ++i) {
+            if (i > 0) fullKeyPath += ": ";
+            fullKeyPath += (*s.path)[i];
+        }
+
         long long v = 0;
-        if (!GetIntAtPath(json, *s.path, v)) continue;
+        if (!GetIntAtPath(json, *s.path, v)) {
+            if (LOG_MISSING_KEYS) Log("[SET] %s not found in JSON.\n", fullKeyPath.c_str());
+            continue;
+        }
 
         int target = (int)v;
         if (s.absoluteAddress == VEH_LIVERY_ADDRESS) target += 1;
@@ -356,12 +400,6 @@ bool ApplySettings(const std::string& json) {
 
         uintptr_t rva = RvaFromAbsolute(s.absoluteAddress);
         bool ok = PatchInt(At(rva), target, &before, &after);
-
-        std::string fullKeyPath = "";
-        for (size_t i = 0; i < s.path->size(); ++i) {
-            if (i > 0) fullKeyPath += ": ";
-            fullKeyPath += (*s.path)[i];
-        }
 
         Log("[SET] %s json=%lld target=%d ok=%d before=%d after=%d\n",
             fullKeyPath.c_str(), v, target, ok ? 1 : 0, before, after);
@@ -538,6 +576,9 @@ void HandleClient(SOCKET clientSocket) {
         else {
             std::string processedBody = ApplyPlaceholders(body, headers);
             std::string json = StripComments(processedBody);
+            int decodedEscapes = 0;
+            json = DecodeSafeUnicodeEscapes(json, &decodedEscapes);
+            if (decodedEscapes > 0) Log("[HTTP] Decoded %d unicode escape(s) in JSON.\n", decodedEscapes);
 
             bool setOk = ApplySettings(json);
             bool carOk = ApplyCarHook(json);

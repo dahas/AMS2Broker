@@ -221,12 +221,12 @@
       {
         "id" : -61299331,
         "name" : "McLaren Honda MP4/5B",
-        "class" : "F-Classic_Gen3"
+        "class" : "F-Classic_Gen4"
       },
       {
         "id" : 271036494,
         "name" : "McLaren Honda MP4/6",
-        "class" : "F-Classic_Gen4"
+        "class" : "F-Classic_Gen5"
       },
       {
         "id" : -520644472,
@@ -237,6 +237,26 @@
         "id" : -1271841366,
         "name" : "McLaren Cosworth MP4/8",
         "class" : "F-Hitech_Gen2"
+      },
+      {
+        "id" : 1697202411,
+        "name" : "McLaren MP4/16",
+        "class" : "F-V10_Gen2"
+      },
+      {
+        "id" : 759947567,
+        "name" : "McLaren MP4/20",
+        "class" : "F-V10_Gen3"
+      },
+      {
+        "id" : 1466589629,
+        "name" : "McLaren MP4/23",
+        "class" : "F-V8_Gen2"
+      },
+      {
+        "id" : 1876598288,
+        "name" : "McLaren Honda MP4/5",
+        "class" : "F-Classic_Gen3"
       },
       {
         "id" : 697161929,
@@ -297,6 +317,26 @@
         "id" : 121318055,
         "name" : "Formula Classic Gen4 Model3",
         "class" : "F-Classic_Gen4"
+      },
+      {
+        "id" : 657177974,
+        "name" : "Formula Classic Gen4 Model4",
+        "class" : "F-Classic_Gen4"
+      },
+      {
+        "id" : 472731367,
+        "name" : "Formula Classic Gen5 Model1",
+        "class" : "F-Classic_Gen5"
+      },
+      {
+        "id" : 218450709,
+        "name" : "Formula Classic Gen5 Model2",
+        "class" : "F-Classic_Gen5"
+      },
+      {
+        "id" : 1943151168,
+        "name" : "Formula Classic Gen5 Model3",
+        "class" : "F-Classic_Gen5"
       },
       {
         "id" : -546064616,
