@@ -844,6 +844,14 @@
         "default_year" : 1976
       },
       {
+        "id" : 649302532,
+        "name" : "Le_Mans_24h_1971",
+        "gridsize" : 32,
+        "default_day" : 12,
+        "default_month" : 6,
+        "default_year" : 1971
+      },
+      {
         "id" : 568559152,
         "name" : "Laguna_Seca_2020",
         "gridsize" : 32,

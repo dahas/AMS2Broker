@@ -219,6 +219,11 @@
         "class" : "F-Classic_Gen2"
       },
       {
+        "id" : 1876598288,
+        "name" : "McLaren Honda MP4/5",
+        "class" : "F-Classic_Gen3"
+      },
+      {
         "id" : -61299331,
         "name" : "McLaren Honda MP4/5B",
         "class" : "F-Classic_Gen4"
@@ -237,26 +242,6 @@
         "id" : -1271841366,
         "name" : "McLaren Cosworth MP4/8",
         "class" : "F-Hitech_Gen2"
-      },
-      {
-        "id" : 1697202411,
-        "name" : "McLaren MP4/16",
-        "class" : "F-V10_Gen2"
-      },
-      {
-        "id" : 759947567,
-        "name" : "McLaren MP4/20",
-        "class" : "F-V10_Gen3"
-      },
-      {
-        "id" : 1466589629,
-        "name" : "McLaren MP4/23",
-        "class" : "F-V8_Gen2"
-      },
-      {
-        "id" : 1876598288,
-        "name" : "McLaren Honda MP4/5",
-        "class" : "F-Classic_Gen3"
       },
       {
         "id" : 697161929,
@@ -399,6 +384,11 @@
         "class" : "F-V10_Gen1"
       },
       {
+        "id" : 1697202411,
+        "name" : "McLaren MP4/16",
+        "class" : "F-V10_Gen2"
+      },
+      {
         "id" : -1260391192,
         "name" : "Formula V8 Gen1 Model1 (M)",
         "class" : "F-V8_Gen1"
@@ -432,6 +422,16 @@
         "id" : -456617409,
         "name" : "Formula V10 Gen3 Model1 (B)",
         "class" : "F-V10_Gen3"
+      },
+      {
+        "id" : 759947567,
+        "name" : "McLaren MP4/20",
+        "class" : "F-V10_Gen3"
+      },
+      {
+        "id" : 1466589629,
+        "name" : "McLaren MP4/23",
+        "class" : "F-V8_Gen2"
       },
       {
         "id" : 1948072701,
@@ -817,6 +817,21 @@
         "id" : -1941368649,
         "name" : "Milano GT36",
         "class" : "GT2_05"
+      },
+      {
+        "id" : -1866547074,
+        "name" : "Milano M52",
+        "class" : "S5"
+      },
+      {
+        "id" : -1835136516,
+        "name" : "Porsche 917K",
+        "class" : "S5"
+      },
+      {
+        "id" : -1529264129,
+        "name" : "Porsche 917LH",
+        "class" : "S5"
       },
       {
         "id" : -811404968,
@@ -1442,6 +1457,11 @@
         "id" : 512055145,
         "name" : "Mitsubishi Lancer Evo10 RX",
         "class" : "RX"
+      },
+      {
+        "id" : -928164037,
+        "name" : "Lola T70 MkIIIB",
+        "class" : "S5"
       }
     ]
   }

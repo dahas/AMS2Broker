@@ -2169,6 +2169,21 @@
         "class" : "F-Classic_Gen2"
       },
       {
+        "id" : 1876598288,
+        "name" : "McLaren Honda MP4/5",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "McLaren MP4/5 #1"
+          },
+          {
+            "id" : 51,
+            "name" : "McLaren MP4/5 #2"
+          }
+        ],
+        "class" : "F-Classic_Gen3"
+      },
+      {
         "id" : -61299331,
         "name" : "McLaren Honda MP4/5B",
         "liveries" : [
@@ -2227,66 +2242,6 @@
           }
         ],
         "class" : "F-Hitech_Gen2"
-      },
-      {
-        "id" : 1697202411,
-        "name" : "McLaren MP4/16",
-        "liveries" : [
-          {
-            "id" : 50,
-            "name" : "McLaren MP4/16 #3"
-          },
-          {
-            "id" : 51,
-            "name" : "McLaren MP4/16 #4"
-          }
-        ],
-        "class" : "F-V10_Gen2"
-      },
-      {
-        "id" : 759947567,
-        "name" : "McLaren MP4/20",
-        "liveries" : [
-          {
-            "id" : 50,
-            "name" : "McLaren MP4/20 #9"
-          },
-          {
-            "id" : 51,
-            "name" : "McLaren MP4/20 #10"
-          }
-        ],
-        "class" : "F-V10_Gen3"
-      },
-      {
-        "id" : 1466589629,
-        "name" : "McLaren MP4/23",
-        "liveries" : [
-          {
-            "id" : 50,
-            "name" : "McLaren MP4/23 #22"
-          },
-          {
-            "id" : 51,
-            "name" : "McLaren MP4/23 #23"
-          }
-        ],
-        "class" : "F-V8_Gen2"
-      },
-      {
-        "id" : 1876598288,
-        "name" : "McLaren Honda MP4/5",
-        "liveries" : [
-          {
-            "id" : 50,
-            "name" : "McLaren MP4/5 #1"
-          },
-          {
-            "id" : 51,
-            "name" : "McLaren MP4/5 #2"
-          }
-        ],
-        "class" : "F-Classic_Gen3"
       },
       {
         "id" : 697161929,
@@ -3357,6 +3312,21 @@
         "class" : "F-V10_Gen1"
       },
       {
+        "id" : 1697202411,
+        "name" : "McLaren MP4/16",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "McLaren MP4/16 #3"
+          },
+          {
+            "id" : 51,
+            "name" : "McLaren MP4/16 #4"
+          }
+        ],
+        "class" : "F-V10_Gen2"
+      },
+      {
         "id" : -1260391192,
         "name" : "Formula V8 Gen1 Model1 (M)",
         "liveries" : [
@@ -3700,6 +3670,36 @@
           }
         ],
         "class" : "F-V10_Gen3"
+      },
+      {
+        "id" : 759947567,
+        "name" : "McLaren MP4/20",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "McLaren MP4/20 #9"
+          },
+          {
+            "id" : 51,
+            "name" : "McLaren MP4/20 #10"
+          }
+        ],
+        "class" : "F-V10_Gen3"
+      },
+      {
+        "id" : 1466589629,
+        "name" : "McLaren MP4/23",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "McLaren MP4/23 #22"
+          },
+          {
+            "id" : 51,
+            "name" : "McLaren MP4/23 #23"
+          }
+        ],
+        "class" : "F-V8_Gen2"
       },
       {
         "id" : 1948072701,
@@ -7611,6 +7611,99 @@
           }
         ],
         "class" : "GT2_05"
+      },
+      {
+        "id" : -1866547074,
+        "name" : "Milano M52",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "Milano M52 #43"
+          },
+          {
+            "id" : 51,
+            "name" : "Milano M52 #55"
+          },
+          {
+            "id" : 52,
+            "name" : "Milano M52 #65"
+          },
+          {
+            "id" : 53,
+            "name" : "Milano M52 #77"
+          },
+          {
+            "id" : 54,
+            "name" : "Milano M52 #87"
+          },
+          {
+            "id" : 55,
+            "name" : "Milano M52 #98"
+          }
+        ],
+        "class" : "S5"
+      },
+      {
+        "id" : -1835136516,
+        "name" : "Porsche 917K",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "Porsche 917K #3"
+          },
+          {
+            "id" : 51,
+            "name" : "Porsche 917K #18"
+          },
+          {
+            "id" : 52,
+            "name" : "Porsche 917K #20"
+          },
+          {
+            "id" : 53,
+            "name" : "Porsche 917K #21"
+          },
+          {
+            "id" : 54,
+            "name" : "Porsche 917K #23"
+          },
+          {
+            "id" : 55,
+            "name" : "Porsche 917K #24"
+          },
+          {
+            "id" : 56,
+            "name" : "Porsche 917K #35"
+          },
+          {
+            "id" : 57,
+            "name" : "Porsche 917K #37"
+          }
+        ],
+        "class" : "S5"
+      },
+      {
+        "id" : -1529264129,
+        "name" : "Porsche 917LH",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "Porsche 917LH #2"
+          },
+          {
+            "id" : 51,
+            "name" : "Porsche 917LH #25"
+          },
+          {
+            "id" : 52,
+            "name" : "Porsche 917LH #26"
+          },
+          {
+            "id" : 53,
+            "name" : "Porsche 917LH #27"
+          }
+        ],
+        "class" : "S5"
       },
       {
         "id" : -811404968,
@@ -13974,6 +14067,37 @@
           }
         ],
         "class" : "RX"
+      },
+      {
+        "id" : -928164037,
+        "name" : "Lola T70 MkIIIB",
+        "liveries" : [
+          {
+            "id" : 50,
+            "name" : "Lola T70 MkIIIB #1"
+          },
+          {
+            "id" : 51,
+            "name" : "Lola T70 MkIIIB #5"
+          },
+          {
+            "id" : 52,
+            "name" : "Lola T70 MkIIIB #10"
+          },
+          {
+            "id" : 53,
+            "name" : "Lola T70 MkIIIB #16"
+          },
+          {
+            "id" : 54,
+            "name" : "Lola T70 MkIIIB #17"
+          },
+          {
+            "id" : 55,
+            "name" : "Lola T70 MkIIIB #56"
+          }
+        ],
+        "class" : "S5"
       }
     ]
   }
